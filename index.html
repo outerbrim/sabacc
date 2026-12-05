@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kessel Sabacc Rules</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a pocket rulebook read at the table, calm and quick to scan
+   IDEA: the printed Kessel Sabacc booklet, reflowed for one hand on a phone
+   PICTURE: the owner's title graphic on a starfield, then their token and card art
+   COLOUR and TYPE: black, light grey text, signal yellow #ffd21f; Anton caps for names, Inter for reading
+   LAYOUT: one column, section links that stay at the top, tokens as a scannable list */
+:root{color-scheme:dark;--bg:#000;--ink:#d6d6d6;--mute:#8d8d8d;--y:#ffd21f;--line:#262626;--panel:#0a0a0a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--y)}
+b{color:#fff;font-weight:600}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.hero{position:relative;min-height:min(62vh,520px);display:grid;place-items:center;padding:56px 20px 40px;
+  background:
+   radial-gradient(1px 1px at 8% 14%,#fff 99%,#0000),radial-gradient(1px 1px at 22% 72%,#aaa 99%,#0000),
+   radial-gradient(1.4px 1.4px at 37% 28%,#fff 99%,#0000),radial-gradient(1px 1px at 51% 88%,#999 99%,#0000),
+   radial-gradient(1px 1px at 63% 8%,#ddd 99%,#0000),radial-gradient(1.6px 1.6px at 78% 44%,#fff 99%,#0000),
+   radial-gradient(1px 1px at 88% 79%,#bbb 99%,#0000),radial-gradient(1px 1px at 94% 18%,#fff 99%,#0000),
+   radial-gradient(1px 1px at 4% 52%,#ccc 99%,#0000),radial-gradient(1.2px 1.2px at 30% 95%,#fff 99%,#0000),
+   radial-gradient(1px 1px at 70% 64%,#888 99%,#0000),radial-gradient(1px 1px at 46% 50%,#666 99%,#0000),#000}
+.hero img{width:min(560px,92vw);height:auto;display:block}
+.hero p{margin:28px 0 0;text-align:center;color:var(--mute);font-size:13px;letter-spacing:.3em;text-transform:uppercase}
+nav{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 12px;max-width:760px;margin:0 auto}
+nav .scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;display:block;padding:14px 12px;font:15px/1 Anton,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-decoration:none;min-height:44px}
+nav a:hover,nav a:focus-visible{color:var(--y);outline:none}
+section{padding:44px 0 8px}
+h2{font:400 clamp(34px,9vw,48px)/1.05 Anton,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:0 0 18px}
+h3{font:400 19px/1.2 Anton,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--y);margin:30px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+p{margin:0 0 12px}
+.lead{font-size:18px;font-weight:300;color:#eee}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 6px;text-align:center}
+.cards img{width:100%;height:auto;display:block;margin:0 auto 12px;max-width:130px}
+.cards b{display:block;font:400 17px/1.2 Anton,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.cards span{font-size:13px;color:var(--mute);line-height:1.4;display:block}
+@media (max-width:520px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}}
+.rows{list-style:none;margin:8px 0 0;padding:0}
+.rows li{display:grid;grid-template-columns:34px 170px 1fr;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.rows .n{font:400 22px/1 Anton,sans-serif;color:var(--y)}
+.rows .k{font:400 16px/1.2 Anton,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+@media (max-width:600px){.rows li{grid-template-columns:30px 1fr;row-gap:4px}.rows li>span:last-child{grid-column:2}}
+.rows.pen li{grid-template-columns:200px 1fr}
+@media (max-width:600px){.rows.pen li{grid-template-columns:1fr}.rows.pen li>span:last-child{grid-column:1}}
+.tokens{list-style:none;padding:0;margin:8px 0 0}
+.tokens li{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.tokens img{width:76px;height:76px;border-radius:50%;border:1px solid #3a3a3a;background:var(--panel);display:block}
+.tokens h4{margin:0 0 2px;font:400 20px/1.2 Anton,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.tokens .e{color:var(--y);font-weight:600;margin:0 0 3px}
+.tokens .d{color:var(--mute);font-size:14px;margin:0;line-height:1.5}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 0 40px;margin:0 0 14px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;font:400 22px/1 Anton,sans-serif;color:var(--y)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #444;border-bottom:1px solid #444;margin:18px 0 4px}
+.flow div{padding:14px 12px 14px 0;font-size:14px;color:var(--mute);line-height:1.4}
+.flow div+div{padding-left:12px;border-left:1px solid var(--line)}
+.flow b{display:block;font:400 20px/1.1 Anton,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--y);margin-bottom:4px}
+.note{border-left:2px solid var(--y);padding:4px 0 4px 14px;color:var(--mute);margin:18px 0}
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0 4px;text-align:center}
+.nums img{width:100%;height:auto;aspect-ratio:1;display:block;border:1px solid #333;background:#000}
+.nums b{display:block;font:400 26px/1 Anton,sans-serif;color:var(--y);margin-top:8px}
+@media (max-width:420px){.nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}}
+.ex{list-style:none;padding:0;margin:8px 0 0}
+.ex li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ex .pair{display:flex;gap:8px}
+.ex .pair div{text-align:center;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#777}
+.ex .pair img{width:48px;height:48px;display:block;border:1px solid #333;background:#000;margin-bottom:4px}
+.ex b{display:block;font:400 17px/1.2 Anton,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.ex span{color:var(--mute);font-size:14px;line-height:1.45;display:block}
+footer{padding:48px 20px 56px;text-align:center;color:#555;font-size:13px}
+</style></head>
+<body>
+<header class="hero"><div><img src="img/title.png" alt="Kessel Sabacc" width="1400" height="430"><p>Rules of play</p></div></header>
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#overview">Overview</a><a href="#tokens">Shift Tokens</a><a href="#setup">Setup</a><a href="#gameplay">Gameplay</a><a href="#reveal">Reveal</a>
+</div></nav>
+<main class="wrap">
+
+<section id="overview">
+  <h2>Overview</h2>
+  <p class="lead">Kessel Sabacc is a popular game across the galaxy, in which 2–4 participants must keep their chip stack afloat despite the Imperial Tax.</p>
+  <h3>Goal</h3>
+  <p>You invest chips to improve your hand and get a <b>Sabacc hand</b>: a pair of cards, one from each deck. To win a round, you need the best hand at the end of 3 turns.</p>
+  <p>The closer the card values are to zero, the stronger the hand. Improve it by <b>Drawing</b>, or <b>Stand</b> if you’re happy. Each player starts with chips, which pay for drawing cards. Run out and you’re out. The last player with chips wins the game and the credits in the pot.</p>
+  <h3>Cards</h3>
+  <p>Hands are made of 2 cards, one from each family, <b>Sand</b> and <b>Blood</b>. Most cards are numbered 1 to 6. There are 3 cards of each value per family plus 2 Sylops, for 44 cards in total.</p>
+  <div class="cards" id="cards"></div>
+  <h3>Card values</h3>
+  <p>Every Sand and Blood card shows its value as a symbol. Learn these six and you can read any hand.</p>
+  <div class="nums" id="nums"></div>
+  <p class="note">Sylops and Imposters have no fixed value: a Sylop copies the other card in your hand, and an Imposter takes a dice value at the reveal.</p>
+  <h3>Hand strength</h3>
+  <ul class="rows">
+    <li><span class="n">1</span><span class="k">Pure Sabacc</span><span>A pair of Sylops. The best hand in the game.</span></li>
+    <li><span class="n">2</span><span class="k">Sabacc</span><span>Any matching pair. Lower pairs beat higher ones. A Sylop with any other card is a <b>Sylop Sabacc</b>: it copies the other card to make a pair.</span></li>
+    <li><span class="n">3</span><span class="k">No Sabacc</span><span>The smaller the difference between your two cards, the better.</span></li>
+  </ul>
+  <h3>Reading a hand</h3>
+  <ul class="ex" id="ex"></ul>
+</section>
+
+<section id="tokens">
+  <h2>Shift Tokens</h2>
+  <p>One-use effects that can only be played <b>before</b> you Draw or Stand.</p>
+  <ul class="tokens" id="tlist"></ul>
+</section>
+
+<section id="setup">
+  <h2>Setup</h2>
+  <ol class="steps">
+    <li><b>Buy In.</b> Each player pays the agreed buy-in of 50 or 200 credits and places it in the pot.</li>
+    <li><b>Shift Tokens.</b> Players place their Shift Tokens face down on the table.</li>
+    <li><b>Deal.</b> The dealer deals 2 cards to each player, one from each deck, places both decks in the middle and turns over 1 card from each to start two discard piles.</li>
+    <li><b>Chips.</b> With a 50-credit buy-in, the dealer deals each player 4 chips. With a 200-credit buy-in, each player gets 8 chips. When credits are not in play, players decide on a chip count together.</li>
+  </ol>
+</section>
+
+<section id="gameplay">
+  <h2>Gameplay</h2>
+  <p>The game is played over rounds of <b>3 turns</b> each, and ends when only one player has chips left.</p>
+  <div class="flow">
+    <div><b>Shift</b>Optionally play one Shift Token</div>
+    <div><b>Draw</b>Pay 1 chip, take a card, discard one</div>
+    <div><b>Stand</b>Keep your hand as it is</div>
+  </div>
+  <h3>Play a Shift Token</h3>
+  <p>If you have any left, you may play one Shift Token before your action.</p>
+  <h3>Draw</h3>
+  <p>Draw from either face-down deck or either face-up discard pile, for <b>1 chip</b>. Then discard either the card you drew or the card in your hand from the same deck. Always end your turn with one Sand and one Blood card.</p>
+  <h3>Stand</h3>
+  <p>Keep your hand and pay nothing, unless someone plays a General Audit.</p>
+</section>
+
+<section id="reveal">
+  <h2>The Reveal</h2>
+  <p>After 3 turns, players reveal their hands clockwise, starting with the dealer.</p>
+  <h3>Dice selection</h3>
+  <p>For each <b>Imposter</b> in your hand, roll the Sabacc Dice and choose one of the two values to replace it.</p>
+  <h3>Winning the round</h3>
+  <p>The round winner takes back the chips they invested this round.</p>
+  <h3>Ties</h3>
+  <p>Any hand can tie, for example two players each holding 1 &amp; 1. Tied winners both get their chips back; penalties still apply to everyone else.</p>
+  <h3>Chip penalties</h3>
+  <ul class="rows pen">
+    <li><span class="k">Without a Sabacc Hand</span><span>Taxed the difference between your two card values.</span></li>
+    <li><span class="k">Losing Sabacc Hand</span><span>Taxed 1 chip.</span></li>
+  </ul>
+  <p style="margin-top:14px">All taxed chips are lost.</p>
+  <p class="note">Example: you lose holding Sand 2 and Blood 5, so you are taxed 3 chips.</p>
+</section>
+</main>
+<footer>Kessel Sabacc · Rules of Play</footer>
+<script>{
+const T=[
+ ["gtariff","General Tariff","Other players are taxed 1 chip.","Every other player pays 1 chip, as if buying a card."],
+ ["ttariff","Target Tariff","Target player is taxed 2 chips.","Choose one player; they pay 2 chips."],
+ ["audit","General Audit","Other players in stand are taxed 2 chips.","Every other player who has chosen to Stand this turn pays 2 chips."],
+ ["refund","Refund","Retrieve 2 chips in play.","Return 2 chips you have invested this round to your pile. Only usable if you have already paid at least 1 chip this round."],
+ ["prime","Prime Sabacc","Roll 2 dice; pick one value as the new best Sabacc.","A Sabacc pair of the chosen value becomes the best Sabacc for this round."],
+ ["exhaust","Exhaustion","Choose a player; they must discard and draw a new hand.","They discard both cards and draw a fresh card from each deck."],
+ ["free","Free Draw","Avoid the draw fee this turn.","Draw a card without paying the usual 1 chip."],
+ ["immunity","Immunity","Prevent Shift Token effects on you until next reveal.","Tokens played by other players have no effect on you for the rest of the round."],
+ ["embargo","Embargo","Next player must stand.","The next player cannot draw on their turn."],
+ ["cook","Cook The Books","Invert Sabacc ranks until next reveal.","The usual Sabacc order is flipped: the weakest Sabacc becomes the strongest, and the strongest the weakest."],
+ ["transaction","Direct Transaction","Choose a player; trade hands with them.","You swap both cards with the chosen player."],
+ ["fraud","Major Fraud","Set Imposter value to 6 until next reveal.","No dice are rolled for Imposters this round; every Imposter counts as 6."]];
+const C=[["card_blood","Blood","Number card, 1–6"],["card_sand","Sand","Number card, 1–6"],["card_imposter","Imposter","Takes a dice value at&nbsp;reveal"],["card_sylop","Sylop","Copies the other card"]];
+const E=[[2,2,"Sabacc","A pair of 2s. A strong hand: only a pair of 1s or Pure Sabacc beats it."],[6,6,"Sabacc","A pair of 6s. Still a Sabacc, but the weakest pair."],[1,4,"No Sabacc","A difference of 3. Lose the round and you pay 3 chips."]];
+document.getElementById("nums").innerHTML=[1,2,3,4,5,6].map(i=>`<div><img src="img/num${i}.png" alt="Symbol for ${i}" width="200" height="200"><b>${i}</b></div>`).join("");
+document.getElementById("ex").innerHTML=E.map(([a,c,n,d])=>`<li><div class="pair"><div><img src="img/num${a}.png" alt="${a}" width="48" height="48">Sand</div><div><img src="img/num${c}.png" alt="${c}" width="48" height="48">Blood</div></div><div><b>${n}</b><span>${d}</span></div></li>`).join("");
+document.getElementById("tlist").innerHTML=T.map(([k,n,e,d])=>`<li><img src="img/${k}.png" alt="" width="76" height="76" loading="lazy"><div><h4>${n}</h4><p class="e">${e}</p><p class="d">${d}</p></div></li>`).join("");
+document.getElementById("cards").innerHTML=C.map(([k,n,d])=>`<div><img src="img/${k}.png" alt="${n} card" width="360" height="496"><b>${n}</b><span>${d}</span></div>`).join("");
+}</script>
+</body></html>
